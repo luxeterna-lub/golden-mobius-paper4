@@ -1,0 +1,13 @@
+cff-version: "1.2.0"
+message: "Please cite this release when using the proofs or reproduction software."
+title: "Finite-Horizon Optimality and Uniform Separation in Irrational Rotations"
+type: software
+authors:
+  - family-names: "Akima"
+    given-names: "Kota"
+    email: "contact@fictosynth.com"
+    affiliation: "FICTOSYNTH (independent research project), Japan"
+version: "1.0.0"
+date-released: "2026-12-16"
+repository-code: "https://github.com/luxeterna-lub/golden-mobius-paper4"
+license: MIT

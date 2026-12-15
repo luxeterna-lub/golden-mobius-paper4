@@ -1,0 +1,11 @@
+/.stage/
+/lean/.lake/
+__pycache__/
+*.py[cod]
+.venv/
+*.aux
+*.out
+*.synctex.gz
+paper/*.log
+*.tmp
+*~

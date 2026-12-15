@@ -1,0 +1,58 @@
+name: Verify Paper IV
+on:
+  push:
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check distribution before building
+        run: |
+          sha256sum -c SHA256SUMS
+          /usr/bin/python3 verify.py
+      - name: Install elan
+        run: |
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the proofs and check all 205 declarations
+        working-directory: lean
+        run: |
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake exe cache get
+          lake build
+          /usr/bin/python3 audit.py
+      - name: Check finite cases and interval certificates without dependencies
+        working-directory: reproduction
+        run: |
+          /usr/bin/python3 exact_checks.py
+          /usr/bin/python3 certify.py
+          /usr/bin/python3 check_intervals.py
+          /usr/bin/python3 -O exact_checks.py
+          /usr/bin/python3 -O certify.py
+          /usr/bin/python3 -O check_intervals.py
+      - name: Replay both modes with pinned dependencies
+        working-directory: reproduction
+        run: |
+          /usr/bin/python3 -m pip install --only-binary=:all: --target "$RUNNER_TEMP/paper-deps" -r requirements.txt
+          export PYTHONPATH="$RUNNER_TEMP/paper-deps"
+          /usr/bin/python3 replay.py
+          /usr/bin/python3 -O replay.py
+      - name: Verify all tracked files after replay
+        run: |
+          sha256sum -c SHA256SUMS
+          /usr/bin/python3 -O verify.py
+          git diff --exit-code

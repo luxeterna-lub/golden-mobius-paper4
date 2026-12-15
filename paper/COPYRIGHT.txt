@@ -1,0 +1,5 @@
+© 2026 Kota Akima. All rights reserved.
+
+The manuscript, source files, PDF, figures and other material in paper/
+are excluded from the repository's MIT License. No permission to redistribute
+these materials is granted by that license.
