@@ -4,9 +4,9 @@
 FICTOSYNTH (independent research project), Japan  
 <contact@fictosynth.com>
 
-December 2026 · v1.0.0
+December 2026 · v1.0.1
 
-**Abstract.** A rotation that maximizes the minimum separation of its first $N$ points repeats its initial point at observation $N+1$. We consider the alternative requirement of a lower bound valid at every stopping time. With the sample count fixed as the normalization, we classify the maximizers for a continuous family of distances between circular arc and chord. Four reflection pairs survive for arc length. A single constraint, at the fourth observation, eliminates one pair beyond an explicit parameter and leaves three pairs for the chord. For the reciprocal plastic basis, we prove that the classical asymptotic simultaneous approximation constant is also a strict lower bound at every finite denominator. We give two endings for the finite-exception argument and a separate computation of local minima of a frozen repulsive potential.
+**Abstract.** Which rotations keep their first $N$ points well separated for every $N\ge2$? We multiply the minimum separation by $N$ and classify all maximizers of the resulting worst-case score as the distance varies from arc to chord. The maximum stays at $1/\sqrt5$. Four reflection pairs are optimal for the arc. The fourth observation alone eliminates one pair beyond an explicit threshold, leaving three for the chord. For the reciprocal plastic basis in the maximum norm, we prove that every finite denominator gives a score strictly above the classical asymptotic constant. A separate interval calculation certifies local minima of a repulsive potential.
 
 ### Two ways a finite observation can matter
 
@@ -18,28 +18,28 @@ f_s(d)=\begin{cases}\sin(\pi s d)/(\pi s)&s>0,\\ d&s=0,\end{cases}
  A_s(\alpha)=\inf_{q\ge1}(q+1) f_s(\lVert q\alpha\rVert).
 $$
 
-The maximum is $1/\sqrt5$ for every $s$. The graph tracks one of the four maximizing angles at $s=0$. Its departure from the optimum can be attributed to one denominator.
+The first prefix containing lag $q$ has $q+1$ points. Figure 1 shows how the constraint at $q=3$ changes the set of maximizers.
 
 [![Figure 1. Four reflection pairs up to the threshold, three thereafter.](transition.png)](transition.pdf)
 
 **Figure 1.** The solid horizontal line gives the optimum. The dashed curve is the all-horizon score of $(9+\sqrt5)/38$. Dots continue its $q=3$ constraint above the optimum. The vertical scale is expanded.
 
-For $t^3+t^2=1$, $0<t<1$, let $E_m=\max(\lVert mt\rVert,\lVert mt^2\rVert)$. The other result concerns a possible exception below an asymptotic threshold. We prove
+For $t^3+t^2=1$, $0<t<1$, let $E_m=\max(\lVert mt\rVert,\lVert mt^2\rVert)$. We prove
 
 $$
 \inf_{m\ge1}mE_m^2=\liminf_{m\to\infty}mE_m^2
  =\frac{1}{8t^2+7t-4},
 $$
 
-with strict inequality at each finite $m$. The four individual angles occur in [2], and the cubic asymptotic result is covered by [4]. Our focus is on the finite constraints. Priority for the two refinements remains under review.
+and $mE_m^2$ strictly exceeds this value at every finite $m$. The four angles appear in [2] and the lower limit follows from [4]. We classify the maximizers across the full range of $s$ and exclude all finite exceptions for this cubic pair. We make no priority claim for either refinement.
 
 ## 1. What is held fixed?
 
 **A known stopping time (T1a).** Set $\Delta_N=\min_{1\le q<N}\lVert q\alpha\rVert$ for $N\ge2$. A repeated point gives zero. Otherwise the $N$ circular gaps sum to one, so $\Delta_N\le1/N$, with equality exactly for a regular polygon. In a rotation orbit this is equivalent to $\alpha=p/N\bmod 1$ with $\gcd(p,N)=1$. All such steps produce a collision at observation $N+1$. At $N=233$, the unit-radius chord score $2N\sin(\pi\Delta_N)$ is $6.282995$ for $89/233$ and $4.546500$ for $g=(3-\sqrt5)/2$.
 
-**An unknown stopping time.** The first prefix containing lag $q$ has $q+1$ points. Each $f_s$ is increasing on $[0,1/2]$. It follows by minimizing over the pairs $(N,q)$ with $N\ge q+1$ that $A_s=\inf_{N\ge2}Nf_s(\Delta_N)$. The lab's chord score is $2\pi A_1$. Keeping $N$ fixed as the multiplier isolates the effect of changing the distance. The functions $f_s$ are increasing concave transforms of the circular metric vanishing at zero, hence define metrics. They decrease strictly with $s$ for $d>0$.
+**An unknown stopping time.** A pair at lag $q$ first occurs when $N=q+1$. Each $f_s$ is increasing on $[0,1/2]$. It follows by minimizing over the pairs $(N,q)$ with $N\ge q+1$ that $A_s=\inf_{N\ge2}Nf_s(\Delta_N)$. Golden Möbius Lab 001 uses the chord score $2\pi A_1$. The multiplier $N$ stays the same for every metric. The functions $f_s$ are increasing concave transforms of the circular metric vanishing at zero, hence define metrics. They decrease strictly with $s$ for $d>0$.
 
-**A distinct normalization (T1b).** By the same argument, $\inf_N(N-1)\Delta_N=\inf_q q\lVert q\alpha\rVert$. The maximum here is $g$, attained only at $\pm g$ modulo one [1]. For completeness, $d=\lVert qg\rVert$ obeys $1\le\sqrt5 qd+d^2$ by the integer norm $p^2-3pq+q^2$ for a nearest $p$. If $q\ge2$ and $qd\le g$, the right side is at most $\sqrt5g+g^2/4<1$. Equality holds at $q=1$. Conversely, a score at least $g>19/50$ excludes radii $19/(50q^2)$ around $p/q$. Denominators $1,2,5,8$ confine $x=\lVert\alpha\rVert$ to $(3/8,2/5)$. The one-sided chains in Section 2 cover this interval except for $g$, since $(19/50)(r/q+q/r)>1$ for their successive denominators.
+**A distinct normalization (T1b).** By the same argument, $\inf_N(N-1)\Delta_N=\inf_q q\lVert q\alpha\rVert$. This infimum includes every positive $q$. Its maximum is $g$, attained only at $\pm g$ modulo one [1]. For completeness, $d=\lVert qg\rVert$ obeys $1\le\sqrt5 qd+d^2$ by the integer norm $p^2-3pq+q^2$ for a nearest $p$. If $q\ge2$ and $qd\le g$, the right side is at most $\sqrt5g+g^2/4<1$. Equality holds at $q=1$. Conversely, a score at least $g>19/50$ excludes radii $19/(50q^2)$ around $p/q$. Denominators $1,2,5,8$ confine $x=\lVert\alpha\rVert$ to $(3/8,2/5)$. The one-sided chains in Section 2 cover this interval except for $g$, since $(19/50)(r/q+q/r)>1$ for their successive denominators.
 
 ### Theorem A. The arc-to-chord transition (T1c)
 
@@ -126,7 +126,7 @@ $$
 \end{gathered}
 $$
 
-Here $F$ is nonzero by irreducibility. Alternatively $F\bmod2$ is one on all seven nonzero triples, so a zero gives descent by two. The exact box bound $Q\le KE^2$ gives the useful preliminary certificate
+Irreducibility gives $F\ne0$. Alternatively, modulo two the form reduces to $m+p+q+mp+mq+pq+mpq$, which is one on all seven nonzero triples. A zero would force $m,p,q$ even. Dividing all three by two preserves the zero by homogeneity, giving an impossible descent in the positive integer $m$. The exact box bound $Q\le KE^2$ gives the useful preliminary certificate
 
 $$
 1\le |F|\le m\left(D+(1+t^2)/2\right) K E^2.
@@ -224,9 +224,9 @@ U(x,y)=\sum_{m=1}^{N}\frac{e^{-m/220}}{d_m},\quad
  d_m=\sin^2(\pi m x)+\eta\sin^2(\pi m y)+0.004^2 .
 $$
 
-The two settings are $(N,\eta)=(233,0)$ with $y$ omitted and $(256,81/319)$. The latter corresponds to thickness $0.45$. The displayed repulsion uses triangular weights, cutoff $N-1$, and regularizer $0.012$. Those scores cannot be used as a convergence test for this experiment.
+The two settings are $(N,\eta)=(233,0)$ with $y$ omitted and $(256,81/319)$. The thickness $\mu=0.45$ gives $\eta=\mu^2/(1-\mu^2)=81/319$. The displayed score uses weights proportional to $1-m/N$, cutoff $N-1$ and regularizer $0.012$, so it cannot test convergence for $U$.
 
-We reproduced the 1,080-step schedule of the reference implementation, then held its final parameters fixed for 32,768 additional updates. For $g=\nabla U$, use $v=(g_1,(1+19e^{-10})g_2)$ and $H_0=\sum_{m=1}^N e^{-m/220}(\pi m)^2/d_m^2$. Subtract $\min\{r/(4H_0),0.00216/\lVert v\rVert_2\}\,v$ modulo one, with $r=1$ in one dimension and $r=0.005 e^4$ in two. A zero gradient leaves the state unchanged. An unchanged floating-point iterate allows the remaining identical updates to be skipped.
+We reproduced the 1,080-step schedule of the reference implementation, then held its final parameters fixed for 32,768 additional updates. For $u=\nabla U$, use $v=(u_1,(1+19e^{-10})u_2)$ and $H_0=\sum_{m=1}^N e^{-m/220}(\pi m)^2/d_m^2$. Subtract $\min\{r/(4H_0),0.00216/\lVert v\rVert_2\}\,v$ modulo one, with $r=1$ in one dimension and $r=0.005 e^4$ in two. A zero gradient leaves the state unchanged. An unchanged floating-point iterate allows the remaining identical updates to be skipped.
 
 **Matched initial states.** Rows B start from $(68,131)$ degrees. Rows C start from $P=360(1-t,1-t^2)$ degrees. In both groups the five offsets in order are $(0,0),(-1,0),(1,0),(0,-1),(0,1)$ in degrees. D2 starts at $P$ with the terminal objective from the outset. $\Delta$ is the largest absolute coordinate change from the start of the fixed phase to its end. $D_N$ uses $(B_1,B_2)=(\sqrt{1-0.45^2},0.45)$.
 
@@ -273,7 +273,7 @@ $$
  c_m(2d_m^{-3}\nabla d_m\nabla d_m^{\mathsf T}-d_m^{-2}\nabla^2d_m),\quad c_m=e^{-m/220}.
 $$
 
-The two-dimensional test checks the first leading minor and determinant of the shifted Hessian. All 15 finite decimal centers pass. Repeated centers count once. The exact algebraic targets also admit a direct test. On turn boxes of radius $10^{-15}$ enclosing the roots, the first partial derivative lies in $(819780530,819780532)$ at $g$ and in $(-919377,-919376)$ at $(1-t,1-t^2)$. Thus neither target is stationary for its terminal potential. The certificates concern $U$ only.
+The two-dimensional test checks the first leading minor and determinant of the shifted Hessian. All 15 runs pass. The 11 rows in Section 6 have distinct two-dimensional centers. The four one-dimensional runs share one center. The exact algebraic targets also admit a direct test. On turn boxes of radius $10^{-15}$ enclosing the roots, the first partial derivative lies in $(819780530,819780532)$ at $g$ and in $(-919377,-919376)$ at $(1-t,1-t^2)$. Thus neither target is stationary for its terminal potential. The certificates concern $U$ only.
 
 ### Weights, projection and recurrence (E1, E3)
 

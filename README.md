@@ -1,17 +1,27 @@
 # Finite-Horizon Optimality and Uniform Separation in Irrational Rotations
 
 **Kota Akima** · FICTOSYNTH (independent research project), Japan  
-December 2026 · v1.0.0 · <contact@fictosynth.com>
+December 2026 · v1.0.1 · <contact@fictosynth.com>
 
 [Paper (PDF)](paper/Golden_Mobius_Paper_IV.pdf) · [Reading copy](paper/Golden_Mobius_Paper_IV.md) · [TeX](paper/Golden_Mobius_Paper_IV.tex) · [Proof audit](BUILD_AND_AXIOM_AUDIT.md) · [Interactive specimen](https://fictosynth.com/mobius/)
 
-An optimal rotation for a fixed number of points returns to its initial point on the next observation. What happens if the separation guarantee must hold at *every* stopping time?
+> **Editorial revision.** The Lean sources and reproduction data match v1.0.0. The archived audits and original approvals refer to v1.0.0.
 
-Theorem A fixes the sample count as the multiplier and varies the distance continuously from arc length to chord length. The optimal score stays at $1/\sqrt5$. A single lag removes one of four maximizing reflection pairs as the parameter increases.
+Which rotations keep their first $N$ points well separated for every $N \ge 2$? Multiplying the minimum separation by the sample count $N$ gives an optimal uniform score of $1/\sqrt{5}$ throughout a continuous transition from arc to chord. Four reflection pairs maximize the arc score. **The fourth observation alone** removes one pair beyond the threshold, leaving three for the chord.
 
 [![Four reflection pairs maximize the score up to the crossing at about 0.69420. Three pairs remain thereafter.](paper/transition.png)](paper/transition.pdf)
 
-Theorem B concerns $t^3+t^2=1$ with $0<t<1$. Write $E_m$ for the larger of the distances of $mt$ and $mt^2$ to the nearest integer. At every positive integer $m$ the score $mE_m^2$ strictly exceeds $1/(8t^2+7t-4)$. Both its infimum and its lower limit equal that value. Section 5 explains how the choice of norm affects finite exceptions.
+Theorem B concerns $t^3+t^2=1$ with $0<t<1$. Write $E_m$ for the larger of the distances of $mt$ and $mt^2$ to the nearest integer. In the maximum norm, at every positive integer $m$ the score $mE_m^2$ strictly exceeds $1/(8t^2+7t-4)$. Both its infimum and its lower limit equal that value. Section 5 explains how the choice of norm affects finite exceptions.
+
+## Scope and evidence
+
+| Evidence | Scope |
+| --- | --- |
+| Lean proofs | Theorem A classifies the maximizing angles. Theorem B proves the strict finite bound and the equality of the infimum and lower limit. |
+| Computation | Integer interval certificates cover 11 distinct two-dimensional minima and a single one-dimensional minimum shared by four runs. |
+| Arguments in the paper | Section 5 identifies the classical asymptotic input. The Lean corollary assumes the relevant class membership and the classical upper bound. |
+| Limits | The cubic bound uses the specified basis and maximum norm. The computed local minima do not determine global basin sizes. No priority claim is made. |
+| Axiom audit | 205 public declarations in the [v1.0.0 audit](BUILD_AND_AXIOM_AUDIT.md). The dependency union is `propext`, `Classical.choice` and `Quot.sound`. |
 
 ## Proofs
 
@@ -71,7 +81,7 @@ Both replays compare complete platform-specific floating-point outputs and check
 
 ## Typesetting
 
-From `paper/`, run the following command twice using a TeX distribution with newtx, Latin Modern and the packages specified in the source.
+From `paper/`, run the following command twice using a TeX distribution with TX Fonts, Latin Modern and the packages specified in the source.
 
 ```sh
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error Golden_Mobius_Paper_IV.tex

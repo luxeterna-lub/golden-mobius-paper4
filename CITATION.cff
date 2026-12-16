@@ -7,7 +7,6 @@ authors:
     given-names: "Kota"
     email: "contact@fictosynth.com"
     affiliation: "FICTOSYNTH (independent research project), Japan"
-version: "1.0.0"
-date-released: "2026-12-16"
+version: "1.0.1"
 repository-code: "https://github.com/luxeterna-lub/golden-mobius-paper4"
 license: MIT
